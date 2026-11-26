@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github_token",
+      "description": "GitHub fine-grained PAT (read-only: Contents, Issues, Pull requests)",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "readonly_db_url",
+      "description": "READ-ONLY Postgres connection string for a non-prod schema (optional)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${input:github_token}" }
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${workspaceFolder}/src", "${workspaceFolder}/docs"]
+    },
+    "database": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${input:readonly_db_url}"]
+    }
+  }
+}

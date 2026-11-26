@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: policy-claims-service
+  datasource:
+    url: jdbc:h2:mem:claimsdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false          # never echo SQL parameters (PII) to logs
+  h2:
+    console:
+      enabled: false
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%-5level thread=%thread logger=%logger{36} msg=\"%msg\"%n"
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  security:
+    # LOCAL DEMO ONLY - use a real IdP (OIDC) and injected secrets outside local profiles.
+    demo-password: ${DEMO_PASSWORD:change-me-local-only}
